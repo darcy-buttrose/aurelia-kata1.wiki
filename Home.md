@@ -6,5 +6,10 @@
 1. execute npm install
 1. execute jspm install -y
 
-## Jasmine 
+## Jasmine JSPM Node Adjustment
+1. edit "jspm_packages\npm\jasmine-core@2.3.3\lib\jasmine-core.js"
+1. insert the following code at line 6 before the declaration of rootPath.
+`
+__dirname =  __dirname.replace(/^v\//,'C:/dev/');
 
+`
