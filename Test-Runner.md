@@ -16,6 +16,7 @@ Each spec file is a class definition that defines a test that will be run by the
 1. This method should define the jasmine test(s) by using the jasmine methods exposed by the environment that was passed in to the class constructor. Three commonly used methods that are exposed by the jasmine environment are `describe`, `it`, and `expect`. Any jasmine method exposed by the jasmine environment can be used in the Test class to define your test.  
 
 The test runner will perform the following tasks:  
+
 1. instanciate a `Jasmine` environment.
 1. instanciate a `JasmineReporters.TerminalReporter` reporter
 1. attach the terminal reporter to the jasmine environment
