@@ -13,9 +13,19 @@ Each spec file is a class definition that defines a test that will be run by the
 1. Each spec must define and export a class called `Test`.
 1. This class must define a constructor that takes a parameter being the jasmine environment defined by the test runner.
 1. The class must expose a public method called `load`.
-1. This method should define the jasmine test(s) by using the jasmine methods exposed by the environment that was passed in to the class constructor. Three commonly used methods that are exposed by the jasmine environment are `describe`, `it`, and `expect`. Any jasmine method exposed by the jasmine environment can be used in the Test class to define your test. An example follows.    
+1. This method should define the jasmine test(s) by using the jasmine methods exposed by the environment that was passed in to the class constructor. Three commonly used methods that are exposed by the jasmine environment are `describe`, `it`, and `expect`. Any jasmine method exposed by the jasmine environment can be used in the Test class to define your test.  
 
-## Example
+The test runner will perform the following tasks:  
+1. instanciate a `Jasmine` environment.
+1. instanciate a `JasmineReporters.TerminalReporter` reporter
+1. attach the terminal reporter to the jasmine environment
+1. collect a list of all files in the `specDir` directory that match the `specFiles` filter.  
+1. instanciate the `Test` class defined in each spec file, passing it the jasmine environment, and execute the `load` method exposed by the `Test` class.  
+1. execute the `execute` method exposed by the jasmine environment.
+
+The result of these tasks is that each test spec described is executed in order and the results are reported on the terminal.
+    
+## Example Spec File
 `   
      
     import {ProjectedPayCalculator} from 'calculators/ProjectedPayCalculator';  
