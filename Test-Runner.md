@@ -13,4 +13,26 @@ Each spec file is a class definition that defines a test that will be run by the
 1. Each spec must define and export a class called `Test`.
 1. This class must define a constructor that takes a parameter being the jasmine environment defined by the test runner.
 1. The class must expose a public method called `load`.
-1. This method should define the jasmine test(s) by using the jasmine methods exposed by the environment that was passed in to the class constructor. Three commonly used methods that are exposed by the jasmine environment are `describe`, `it`, and `expect`.
+1. This method should define the jasmine test(s) by using the jasmine methods exposed by the environment that was passed in to the class constructor. Three commonly used methods that are exposed by the jasmine environment are `describe`, `it`, and `expect`. Any jasmine method exposed by the jasmine environment can be used in the Test class to define your test. An example follows.  
+## Example
+`  
+import {ProjectedPayCalculator} from 'calculators/ProjectedPayCalculator';  
+  
+export class Test {  
+    constructor(env) {  
+        describe = env.describe;  
+        it = env.it;  
+        expect = env.expect;  
+    }  
+  
+    load () {  
+        describe('ProjectedPayCalculator',() => {  
+            it('should multiply invest with combination', () => {  
+                let calculatorUnderTest = new ProjectedPayCalculator();  
+                expect(calculatorUnderTest.calculate(1,2)).toBe(2);  
+                expect(calculatorUnderTest.calculate(2,2)).toBe(4);  
+            });  
+        });  
+    }  
+}  
+`
